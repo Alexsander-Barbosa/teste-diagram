@@ -1,0 +1,38 @@
+<header>
+    <h2>Building Submission</h2>
+</header>
+
+
+@if (submitted) {
+    <div class="success">Building information submitted successfully!</div>
+
+} @else {
+
+<section class="form">
+
+        
+    <p>Please fill in the details below to submit your building information.</p>
+
+
+    <label>
+
+        <strong>Building Name:</strong>
+        <input type="text" [formControl]="buildingName" placeholder="Enter building name" />
+
+        <strong>Building Levels:</strong>
+        <input type="number" [formControl]="buildingLevels" placeholder="Enter number of levels" />
+
+    </label>
+
+    <button [class.disabled]="buildingName.invalid || buildingLevels.invalid" 
+            (click)="submitted = buildingName.valid && buildingLevels.valid">Submit</button>
+
+    <div> {{ buildingName.value }}</div>
+
+</section>
+
+<!-- <div class="error" [class.visible]="buildingName.touched && buildingName.invalid">
+    Building name is required.
+</div> -->
+
+}

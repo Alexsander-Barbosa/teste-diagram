@@ -1,0 +1,40 @@
+<header class="topnav">
+  <div class="brand">
+    <img class="brand-logo" src="assets/equiem-logo.svg" alt="Equiem logo" />
+  </div>
+
+  <nav class="tabs" aria-label="Main navigation">
+    <a class="tab active">Home</a>
+    <a class="tab">Upload</a>
+    <a class="tab">Submitted</a>
+  </nav>
+
+  <div class="profile-wrapper">
+    <button class="avatar" (click)="toggleMenu()" type="button">
+      👤
+    </button>
+
+    <div class="profile-menu" *ngIf="menuOpen">
+      <div class="profile-info">
+        <strong>{{ user.name }}</strong>
+        <span>{{ user.email }}</span>
+      </div>
+
+      <div class="menu-divider"></div>
+
+      <button class="menu-item" type="button">
+        Profile
+      </button>
+
+      <button class="menu-item" type="button">
+        Settings
+      </button>
+
+      <div class="menu-divider"></div>
+
+      <button class="menu-item logout" type="button">
+        Logout
+      </button>
+    </div>
+  </div>
+</header>

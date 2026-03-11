@@ -1,0 +1,139 @@
+<div class="main">
+    <div class="form-container">
+    <!-- Header Section -->
+    <div class="header-section">
+        <h1 class="page-title">Data Configuration - Manual Entry</h1>
+        <p class="page-subtitle">Add the companies from your building to the directory.</p>
+    </div>
+
+    <!-- Step Indicator -->
+    <div class="step-indicator-wrapper">
+        <span class="step-badge">Step {{ currentStep }} of {{ totalSteps }}</span>
+    </div>
+
+    <!-- Form Card -->
+    <div class="form-card">
+        <!-- Step Title -->
+        <h2 class="step-title" *ngIf="currentFormStep.title">{{ currentFormStep.title }}</h2>
+
+        <!-- Dynamic Questions Grid -->
+        <div class="questions-grid" *ngIf="currentFormStep.questions.length > 0">
+        <div 
+            *ngFor="let question of currentFormStep.questions" 
+            [ngClass]="{
+            'grid-full': question.gridColumn === 'full',
+            'grid-half': question.gridColumn === 'half',
+            'grid-third': question.gridColumn === 'third'
+            }"
+            class="question-wrapper"
+        >
+            <label [for]="question.id" class="question-label">
+            {{ question.label }}
+            <span *ngIf="question.required" class="required-mark">*</span>
+            </label>
+
+            <!-- Text Input -->
+            <input 
+            *ngIf="question.type === 'text' || question.type === 'email'"
+            [type]="question.type"
+            [id]="question.id"
+            [name]="question.id"
+            [placeholder]="question.placeholder || ''"
+            [(ngModel)]="question.value"
+            [required]="question.required"
+            class="form-input"
+            />
+
+            <!-- Number Input -->
+            <input 
+            *ngIf="question.type === 'number'"
+            type="number"
+            [id]="question.id"
+            [name]="question.id"
+            [placeholder]="question.placeholder || ''"
+            [(ngModel)]="question.value"
+            [required]="question.required"
+            class="form-input"
+            />
+
+            <!-- Select Input -->
+            <select 
+            *ngIf="question.type === 'select'"
+            [id]="question.id"
+            [name]="question.id"
+            [(ngModel)]="question.value"
+            [required]="question.required"
+            class="form-input form-select"
+            >
+            <option value="" disabled>{{ question.placeholder || 'Select an option' }}</option>
+            <option *ngFor="let option of question.options" [value]="option">
+                {{ option }}
+            </option>
+            </select>
+
+            <!-- Textarea -->
+            <textarea 
+            *ngIf="question.type === 'textarea'"
+            [id]="question.id"
+            [name]="question.id"
+            [placeholder]="question.placeholder || ''"
+            [(ngModel)]="question.value"
+            [required]="question.required"
+            class="form-input form-textarea"
+            rows="4"
+            ></textarea>
+        </div>
+        </div>
+
+        <!-- Review Section (Last Step) -->
+        <div *ngIf="isLastStep" class="review-section">
+        <p class="review-intro">Please review your information before submitting:</p>
+        
+        <div class="review-grid">
+            <div *ngFor="let question of allFormData" class="review-item">
+            <span class="review-label">{{ question.label }}:</span>
+            <span class="review-value">{{ question.value || 'Not provided' }}</span>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="actions-section">
+        <button 
+        *ngIf="!isFirstStep"
+        type="button" 
+        class="btn btn-secondary"
+        (click)="previousStep()"
+        >
+        Previous
+        </button>
+
+        <button 
+        *ngIf="!isLastStep"
+        type="button" 
+        class="btn btn-primary"
+        (click)="nextStep()"
+        [disabled]="!isCurrentStepValid()"
+        >
+        Next Step
+        </button>
+
+        <button 
+        *ngIf="isLastStep"
+        type="button" 
+        class="btn btn-submit"
+        (click)="submitData()"
+        >
+        Submit Data
+        </button>
+    </div>
+    <!-- Back to Dashboard -->
+    <div class="dashboard-link-wrapper">
+        <button type="button" class="dashboard-link" (click)="goToDashboard()">
+        Back to Dashboard
+        </button>
+    </div>
+
+</div>
+

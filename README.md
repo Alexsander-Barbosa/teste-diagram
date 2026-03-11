@@ -1,93 +1,488 @@
-# G02
+# G02 - [Pandas]
 
 
+<div align="center">
+  <img src="assets/readme/logo-inteli.png" alt="Inteli Logo" width="180" style="vertical-align: middle;">
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="assets/readme/equiem-logo.jpg" alt="Equiem Logo" width="180" style="vertical-align: middle;">
+</div>
 
-## Getting started
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## About Equiem
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
 
-## Add your files
+Equiem is a SaaS platform that faces a critical bottleneck: the manual collection and validation of complex onboarding data (buildings, users, and rules). Currently, this process is carried out through emails and spreadsheets, which leads to data inconsistencies, launch delays, and high operational friction.
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+
+Our project aims to create a structured and automated data intake layer, ensuring data integrity and a faster, more transparent, and efficient onboarding process.
+
+
+---
+
+
+## Team
+
+
+### Members
+
+
+<table align="center">
+<tr>
+<td align="center">
+  <img src="./assets/readme/alexsander.jpg" width="160"><br>
+  <strong>Alexsander Barbosa</strong>
+</td>
+
+
+<td align="center">
+  <img src="./assets/readme/anne.png" width="160"><br>
+  <strong>Anny Jhulia</strong>
+</td>
+
+<td align="center">
+  <img src="./assets/readme/eduardo.jpg" width="160"><br>
+  <strong>Eduardo Casarini</strong>
+</td>
+
+
+<td align="center">
+  <img src="./assets/readme/karol.jpg" width="160"><br>
+  <strong>Karol Barbosa</strong>
+</td>
+</tr>
+
+
+<tr>
+<td align="center">
+  <img src="./assets/readme/paulo.png" width="160"><br>
+  <strong>Paulo Bueno</strong>
+</td>
+
+
+<td align="center">
+  <img src="./assets/readme/felipe.jpg" width="160"><br>
+  <strong>Felipe Neves</strong>
+</td>
+
+
+<td align="center">
+  <img src="./assets/readme/rui.png" width="160"><br>
+  <strong>Rui Faco</strong>
+</td>
+
+
+<td></td>
+</tr>
+</table>
+
+
+### Professors
+
+
+- **Advisor:** Hermano Peixoto de Oliveira Junior  
+- **Computing:** Jefferson de Oliveira  
+- **Mathematics and Physics:** Henrique Paiva  
+- **Business:** Lisane Valdo  
+- **Design:** Heloisa Candello  
+- **Leadership:** Filipe Gonçalves  
+---
+## Links
+
+
+- [General Documentation](./docs/Documentation.md)
+- [Project (Lean Inception)](./docs/Project.md)
+- [Project Management](./docs/ProjectManagement.md)
+- [Configuration Management](./docs/ConfigurationManagement.md)
+- [Coding Standards](./docs/Coding_standards.md)
+- [Database Design](./docs/DatabaseDesign.md)
+
+---
+
+
+## Directory Structure
+
+
+The repository structure was designed to ensure clear separation of responsibilities, proper modularization, and alignment with software engineering best practices.
+
 
 ```
-cd existing_repo
-git remote add origin https://git.inteli.edu.br/graduacao/2026-1a/t17/g02.git
-git branch -M main
-git push -uf origin main
+G02/
+├── assets/
+│   ├── business/
+│   ├── diagrams/
+│   └── readme/
+├── docs/
+├── infra/
+│   ├── database/
+│   │   └── migrations/
+│   └── env/
+├── scripts/
+├── src/
+│   ├── backend/
+│   │   └── src/
+│   │       ├── controllers/
+│   │       ├── models/
+│   │       ├── repositories/
+│   │       ├── routes/
+│   │       ├── services/
+│   │       └── utils/
+│   └── frontend/
+│       ├── public/
+│       └── src/
+│           ├── components/
+│           ├── hooks/
+│           ├── pages/
+│           ├── services/
+│           ├── styles/
+│           └── utils/
+├── tests/
+│   ├── backend/
+│   ├── frontend/
+│   └── integration/
+├── .gitignore
+└── README.md
 ```
+## Purpose of Each Directory
 
-## Integrate with your tools
 
-- [ ] [Set up project integrations](https://git.inteli.edu.br/graduacao/2026-1a/t17/g02/-/settings/integrations)
+### 🔹 assets/
 
-## Collaborate with your team
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+Stores static resources and visual materials.
 
-## Test and Deploy
 
-Use the built-in continuous integration in GitLab.
+- **business/**: business-related materials (e.g., SWOT, Canvas, user journeys).
+- **diagrams/**: technical diagrams (UML, flows, architecture).
+- **readme/**: images used in the README (logos and team photos).
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
 
-***
+---
 
-# Editing this README
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+### 🔹 docs/
 
-## Suggestions for a good README
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+Contains all formal project documentation, including sprint deliverables and technical documents.
 
-## Name
-Choose a self-explaining name for your project.
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+Files include:
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+- `Project.md`
+- `ProjectManagement.md`
+- `ConfigurationManagement.md`
+- `Coding_standards.md`
+- `DatabaseDesign.md`
+- `Documentation.md`
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+This separation keeps strategic documentation isolated from source code.
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+---
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+### 🔹 infra/
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+Centralizes infrastructure and environment configuration files.
+
+
+- `database/migrations/`: database versioning and evolution scripts.
+- `docker/`: containerization files.
+- `env/`: environment configuration files and variables.
+
+
+This keeps execution and deployment concerns separated from application logic.
+
+
+---
+
+
+### 🔹 scripts/
+
+
+Contains helper scripts for task automation and system maintenance.
+
+
+---
+
+
+### 🔹 src/
+
+
+Contains the system's source code, organized by layer.
+
+
+#### Backend (`src/backend/src/`)
+
+
+- `controllers/`: responsible for handling requests.
+- `models/`: definition of entities and data structures.
+- `repositories/`: data access and persistence.
+- `routes/`: API route definitions.
+- `services/`: business logic.
+- `utils/`: reusable helper functions.
+
+
+#### Frontend (`src/frontend/src/`)
+
+
+- `components/`: reusable interface components.
+- `hooks/`: custom hooks.
+- `pages/`: application pages.
+- `services/`: communication with the backend.
+- `styles/`: styling files.
+- `utils/`: helper functions.
+
+
+This separation enables modularity and easier maintenance.
+
+
+---
+
+
+### 🔹 tests/
+
+
+Contains automated tests organized by area:
+
+
+- `backend/`: backend unit tests.
+- `frontend/`: frontend tests.
+- `integration/`: integration tests across layers.
+
+
+This structure supports scalable test coverage.
+## Naming Conventions
+
+
+To ensure organization, consistency, and maintainability in the repository, the project adopts defined naming standards for files, folders, and version control.
+
+
+### 🔹 Folders
+
+
+Folders use the **kebab-case** pattern, with lowercase letters and hyphen separation when necessary.
+
+
+Examples:
+- `project-structure`
+- `integration-tests`
+
+
+This pattern improves readability and avoids compatibility issues across operating systems.
+
+
+---
+
+
+### 🔹 Documents
+
+
+Main documentation files use the **PascalCase** pattern, where each word starts with a capital letter.
+
+
+Examples:
+- `ProjectManagement.md`
+- `DatabaseDesign.md`
+- `ConfigurationManagement.md`
+
+
+This pattern distinguishes formal documents from the source code structure.
+
+
+---
+
+
+### 🔹 Code
+
+
+- **Classes and components:** use `PascalCase`
+- **Functions and variables:** use `camelCase`
+
+
+Examples:
+- `UserController`
+- `validateInput`
+- `projectName`
+
+
+This standardization improves readability and maintains consistency with widely adopted best practices.
+
+
+---
+
+
+### 🔹 Branches
+
+
+Branches follow a descriptive pattern to improve traceability:
+
+
+- `feature/...` → new features
+- `fix/...` → bug fixes
+- `docs/...` → documentation changes
+
+
+Examples:
+- `feature/project-structure`
+- `docs/update-readme`
+- `fix/date-validation`
+
+
+---
+
+
+### 🔹 Commits
+
+
+Commit messages follow the **Conventional Commits** pattern, using prefixes that indicate the type of change:
+
+
+- `feat:` new feature
+- `fix:` bug fix
+- `docs:` documentation
+- `refactor:` improvement without behavior change
+- `test:` tests
+- `chore:` maintenance tasks
+
+
+This pattern improves project history readability and version control organization.
+
+
+---
+
+
+## Organizational Rationale
+
+
+The repository structure was defined based on fundamental software engineering principles, aiming at organization, scalability, and maintainability.
+
+
+### 🔹 Separation of Responsibilities
+
+
+The division between `src`, `docs`, `infra`, `assets`, and `tests` ensures that each project area has a well-defined purpose.  
+This separation reduces coupling and improves repository navigation.
+
+
+- `src/` contains exclusively application code.
+- `docs/` isolates documentation from source code.
+- `infra/` separates configuration and execution concerns.
+- `tests/` organizes the validation strategy.
+- `assets/` stores visual resources and supporting materials.
+
+
+This approach follows the **Separation of Concerns (SoC)** principle.
+
+
+---
+
+
+### 🔹 Code Modularization
+
+
+Within `src/`, the system is divided into backend and frontend, enabling independent evolution of layers.
+
+
+In the backend, the separation between:
+- controllers
+- services
+- repositories
+- models
+
+
+follows a layered organization, supporting:
+- code reuse
+- testability
+- easier maintenance
+
+
+In the frontend, the division into:
+- components
+- pages
+- hooks
+- services
+
+
+supports componentization and structured interface development.
+
+
+---
+
+
+### 🔹 Scalability
+
+
+The structure was designed to support project growth throughout the sprints.
+
+
+- New modules can be added without impacting other areas.
+- The separation between tests and source code supports test coverage expansion.
+- Layered organization reduces the impact of future changes.
+
+
+---
+
+
+### 🔹 Maintainability
+
+
+By keeping infrastructure (`infra`) isolated from business logic (`src`), the risk of improper coupling between application rules and environment configuration is reduced.
+
+
+This facilitates:
+- Deployment
+- Containerization
+- Database migrations
+- Future technological evolution
+
+
+---
+### 🔹 Alignment with Industry Practices
+
+
+The adopted organization follows common standards used in modern full-stack projects, bringing the academic project closer to professional reality.
+
+
+This structure contributes to:
+- Better version control
+- Clearer code reviews
+- Easier onboarding of new team members
+- Sustainable system evolution
+
+
+---
+
+
+Together, this organization ensures that the project can grow in a structured manner while maintaining clarity, consistency, and quality throughout its development.
+
+
+## Environment Setup
+
+
+To run this project locally, follow the detailed instructions that will be provided in this section once the technology stack has been defined.
+
+
+---
+
+
+## Release History
+
+
+- **0.1.0 (Sprint 1):** Initial project structure and base documentation.
+- **0.2.0 (Sprint 2):** Directory structure organization and repository standardization.
+
+
+---
+
 
 ## License
-For open source projects, say how it is licensed.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+
+Equiem Solution by INTELI, Alexsander Barbosa, Anny Jhulia, Eduardo Alonso Casarini, Karol Rocha Barbosa, Paulo Henrique Bueno Fernandes, Rui Faco and Felipe Neves is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+
+[Creative Commons BY 4.0](https://creativecommons.org/licenses/by/4.0/?ref=chooser-v1)
+

@@ -1,0 +1,141 @@
+<div class="page">
+
+  <app-navbar></app-navbar>
+
+  <main class="container">
+
+    <!-- PAGE TITLE -->
+    <section class="heading">
+      <h1>Submissions</h1>
+      <p>{{ errorCount }} lines need correction</p>
+    </section>
+
+
+    <!-- ALERT BOX -->
+    <section class="alert-box">
+
+      <div class="alert-icon">
+        ⚠
+      </div>
+
+      <div class="alert-content">
+        <strong>Validation errors were found in the uploaded data</strong>
+
+        <span>
+          Correct the values in the <b>Corrected Value</b> column and resubmit the lines.
+        </span>
+      </div>
+
+    </section>
+
+
+    <!-- TABLE -->
+    <section class="table-wrapper">
+
+      <table class="error-table">
+
+        <thead>
+          <tr>
+            <th>Line</th>
+            <th>Company</th>
+            <th>Field</th>
+            <th>Validation Error</th>
+            <th>Corrected Value</th>
+            <th class="center">Status</th>
+          </tr>
+        </thead>
+
+
+        <tbody>
+
+          <tr *ngFor="let err of errors">
+
+            <!-- LINE -->
+            <td class="line-cell">
+              {{ err.line }}
+            </td>
+
+
+            <!-- COMPANY -->
+            <td class="company-cell">
+              {{ err.company }}
+            </td>
+
+
+            <!-- FIELD -->
+            <td>
+
+              <span
+                class="field-badge"
+                [class.danger]="err.fieldType === 'danger'"
+              >
+                {{ err.field }}
+              </span>
+
+            </td>
+
+
+            <!-- ERROR MESSAGE -->
+            <td class="message-cell">
+              {{ err.message }}
+            </td>
+
+
+            <!-- CORRECTED VALUE -->
+            <td class="corrected-cell">
+
+              <input
+                type="text"
+                class="corrected-input"
+                placeholder="Correct value..."
+                [(ngModel)]="err.correctedValue"
+                (input)="markRowStatus(err)"
+              />
+
+            </td>
+
+
+            <!-- STATUS -->
+            <td class="center">
+
+              <span
+                class="status-dot"
+                [class.fixed]="err.status === 'fixed'"
+                [class.error]="err.status === 'error'"
+              >
+              </span>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </section>
+
+
+    <!-- ACTION BUTTONS -->
+    <section class="actions">
+
+      <button
+        class="submit-btn"
+        (click)="submitCorrections()"
+      >
+        Submit data
+      </button>
+
+
+      <button
+        class="back-btn"
+        (click)="goBack()"
+      >
+        ← Back to Dashboard
+      </button>
+
+    </section>
+
+  </main>
+
+</div>

@@ -1,0 +1,87 @@
+<div class="page">
+  <app-navbar></app-navbar>
+
+  <main class="container">
+    <section class="heading">
+      <h1>Building Onboarding</h1>
+      <p>Configure your building's modules to complete onboarding.</p>
+    </section>
+
+    <section class="cards">
+      <article
+        class="card"
+        *ngFor="let card of cards"
+        [class.locked]="card.locked"
+      > <div class="card-top">
+          <div class="icon-wrapper" [ngClass]="card.status">
+            <lucide-icon *ngIf="card.status === 'pending'" name="file-text" [size]="20"></lucide-icon>
+            <lucide-icon *ngIf="card.status === 'in-progress'" name="file-text" [size]="20"></lucide-icon>
+            <lucide-icon *ngIf="card.status === 'done'" name="check-circle-2" [size]="20"></lucide-icon>
+            <lucide-icon *ngIf="card.status === 'locked'" name="lock" [size]="20"></lucide-icon>
+          </div>
+
+          <span class="badge" [ngClass]="card.status">
+            {{ card.status === 'locked' ? 'Locked' : card.status === 'done' ? 'Completed' : card.status === 'in-progress' ? 'In process' : 'Pending' }}
+          </span>
+        </div>
+
+        <div class="card-content">
+          <h2>{{ card.title }}</h2>
+          <p class="card-text">{{ card.description }}</p>
+        </div>
+
+        <div class="progress-block">
+          <div class="progress-top">
+            <span>Progress</span>
+            <strong>{{ card.progress }}%</strong>
+          </div>
+
+          <div class="bar">
+            <div class="fill" [ngClass]="card.status" [style.width.%]="card.progress"></div>
+          </div>
+        </div>
+
+        <div class="card-actions">
+          <button
+            class="btn primary"
+            [disabled]="card.locked"
+            (click)="start(card)"
+          >
+            <lucide-icon name="file-text" [size]="16"></lucide-icon>
+            Fill out
+            <lucide-icon *ngIf="!card.locked" name="arrow-right" [size]="14" class="arrow"></lucide-icon>
+          </button>
+
+          <button
+            class="btn secondary"
+            [disabled]="card.locked"
+            (click)="complete(card)"
+          >
+            <lucide-icon name="upload" [size]="16"></lucide-icon>
+            Send file
+          </button>
+        </div>
+
+        <p class="card-note" *ngIf="card.locked">
+          {{ card.unlockConditionMessage }}
+        </p>
+      </article>
+    </section>
+
+    <section class="progress-summary">
+  <div class="summary-info">
+    <div class="summary-title">
+      <lucide-icon name="file-text" [size]="14"></lucide-icon>
+      <strong>Overall progress</strong>
+    </div>
+
+    <span>{{ startedCount }} of {{ cards.length }} modules started</span>
+  </div>
+
+  <div class="legend">
+    <span><i class="dot in-progress"></i>{{ inProgressCount }} in progress</span>
+    <span><i class="dot pending"></i>{{ pendingCount }} pending</span>
+  </div>
+</section>
+  </main>
+</div>
